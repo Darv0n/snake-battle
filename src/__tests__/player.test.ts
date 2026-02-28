@@ -19,7 +19,16 @@ describe('createPlayer', () => {
 
   it('initializes effects to zero', () => {
     const p = createPlayer(5, 15, 1, 0, 180, 'P1');
-    expect(p.effects).toEqual({ shield: 0, speedBoost: 0, freeze: 0, reverse: 0 });
+    expect(p.effects).toEqual({ shield: 0, speedBoost: 0, freeze: 0, reverse: 0, drill: 0, magnet: 0, ghost: 0 });
+  });
+
+  it('initializes prevSnake as copy of snake', () => {
+    const p = createPlayer(5, 15, 1, 0, 180, 'P1');
+    expect(p.prevSnake).toHaveLength(p.snake.length);
+    expect(p.prevSnake).toEqual(p.snake);
+    // Verify it's a copy, not same reference
+    expect(p.prevSnake).not.toBe(p.snake);
+    expect(p.prevSnake[0]).not.toBe(p.snake[0]);
   });
 
   it('starts alive with zero score', () => {

@@ -30,6 +30,7 @@ export function spawnFloatingText(
   y: number,
   text: string,
   color: string,
+  scale = 1,
 ): void {
   texts.push({
     x: x * CELL + CELL / 2,
@@ -38,6 +39,7 @@ export function spawnFloatingText(
     color,
     life: 1,
     decay: 0.02,
+    scale,
   });
 }
 

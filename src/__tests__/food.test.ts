@@ -4,7 +4,7 @@ import { FOOD_TYPES } from '../config.js';
 
 describe('placeFood', () => {
   it('returns a valid position within the grid', () => {
-    const food = placeFood(30, [], null, []);
+    const food = placeFood(30, [], [], []);
     expect(food.x).toBeGreaterThanOrEqual(0);
     expect(food.x).toBeLessThan(30);
     expect(food.y).toBeGreaterThanOrEqual(0);
@@ -20,7 +20,7 @@ describe('placeFood', () => {
         segments.push({ x, y });
       }
     }
-    const food = placeFood(5, segments, null, []);
+    const food = placeFood(5, segments, [], []);
     // Should land on the only open spot or at least not on a segment
     const onSegment = segments.some((s) => s.x === food.x && s.y === food.y);
     expect(onSegment).toBe(false);
@@ -30,7 +30,7 @@ describe('placeFood', () => {
     const obstacles = [{ x: 0, y: 0 }];
     // Run multiple times to statistically verify
     for (let i = 0; i < 50; i++) {
-      const food = placeFood(2, [], null, obstacles);
+      const food = placeFood(2, [], [], obstacles);
       if (food.x === 0 && food.y === 0) {
         // Should not land on obstacle
         expect(true).toBe(false);

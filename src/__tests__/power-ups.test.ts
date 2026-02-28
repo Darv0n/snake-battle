@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { spawnPowerUp, applyPowerUp } from '../entities/power-ups.js';
 import { createPlayer } from '../entities/player.js';
-import { DEFAULT_OPTIONS, POWER_UP_TYPES } from '../config.js';
+import { DEFAULT_OPTIONS, POWER_UP_TYPES, ALL_POWER_UP_TYPES } from '../config.js';
 
 describe('spawnPowerUp', () => {
   it('returns null when power-ups disabled', () => {
@@ -18,6 +18,11 @@ describe('spawnPowerUp', () => {
       speedBoost: false,
       freeze: false,
       reverse: false,
+      drill: false,
+      magnet: false,
+      ghost: false,
+      bomb: false,
+      split: false,
     };
     const result = spawnPowerUp(opts, [], { x: 0, y: 0 }, [], 30);
     expect(result).toBeNull();
@@ -29,7 +34,7 @@ describe('spawnPowerUp', () => {
     if (result) {
       expect(result.x).toBeGreaterThanOrEqual(0);
       expect(result.x).toBeLessThan(30);
-      expect(POWER_UP_TYPES).toContain(result.type);
+      expect(ALL_POWER_UP_TYPES).toContain(result.type);
       expect(result.timer).toBeGreaterThan(0);
     }
   });

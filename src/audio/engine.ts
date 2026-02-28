@@ -107,6 +107,77 @@ export class AudioEngine {
     o.stop(t + 0.06);
   }
 
+  playDrillThrough(): void {
+    const t = this.ctx.currentTime;
+    // Crunchy impact — saw + noise burst
+    const o = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    o.connect(g);
+    g.connect(this.ctx.destination);
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(200, t);
+    o.frequency.exponentialRampToValueAtTime(80, t + 0.15);
+    g.gain.setValueAtTime(0.15, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+    o.start(t);
+    o.stop(t + 0.2);
+    // High click
+    const o2 = this.ctx.createOscillator();
+    const g2 = this.ctx.createGain();
+    o2.connect(g2);
+    g2.connect(this.ctx.destination);
+    o2.type = 'square';
+    o2.frequency.value = 900;
+    g2.gain.setValueAtTime(0.08, t);
+    g2.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+    o2.start(t);
+    o2.stop(t + 0.06);
+  }
+
+  playBomb(): void {
+    const t = this.ctx.currentTime;
+    // Low rumble
+    const o = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    o.connect(g);
+    g.connect(this.ctx.destination);
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(100, t);
+    o.frequency.exponentialRampToValueAtTime(30, t + 0.3);
+    g.gain.setValueAtTime(0.2, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+    o.start(t);
+    o.stop(t + 0.4);
+    // High crack
+    const o2 = this.ctx.createOscillator();
+    const g2 = this.ctx.createGain();
+    o2.connect(g2);
+    g2.connect(this.ctx.destination);
+    o2.type = 'square';
+    o2.frequency.setValueAtTime(1200, t);
+    o2.frequency.exponentialRampToValueAtTime(200, t + 0.1);
+    g2.gain.setValueAtTime(0.15, t);
+    g2.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+    o2.start(t);
+    o2.stop(t + 0.15);
+  }
+
+  playSplit(): void {
+    const t = this.ctx.currentTime;
+    // Quick ascending zap
+    const o = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    o.connect(g);
+    g.connect(this.ctx.destination);
+    o.type = 'sine';
+    o.frequency.setValueAtTime(400, t);
+    o.frequency.exponentialRampToValueAtTime(2000, t + 0.1);
+    g.gain.setValueAtTime(0.1, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+    o.start(t);
+    o.stop(t + 0.15);
+  }
+
   playNav(): void {
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();

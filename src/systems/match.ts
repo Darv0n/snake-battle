@@ -1,20 +1,18 @@
-// Match system utilities — currently logic is inline in Game class.
-// This module exists for future extraction and testability.
+// Match system utilities — scoring and round management.
 
-export function getWinsNeeded(roundsIndex: number, roundValues: readonly number[]): number {
+export function getTotalRounds(roundsIndex: number, roundValues: readonly number[]): number {
   return roundValues[roundsIndex];
 }
 
-export function isMatchOver(p1Wins: number, p2Wins: number, winsNeeded: number): boolean {
-  return p1Wins >= winsNeeded || p2Wins >= winsNeeded;
+export function isMatchOver(currentRound: number, totalRounds: number): boolean {
+  return currentRound >= totalRounds;
 }
 
 export function getMatchWinner(
-  p1Wins: number,
-  p2Wins: number,
-  winsNeeded: number,
-): string | null {
-  if (p1Wins >= winsNeeded) return 'P1';
-  if (p2Wins >= winsNeeded) return 'P2';
-  return null;
+  p1MatchScore: number,
+  p2MatchScore: number,
+): string {
+  if (p1MatchScore > p2MatchScore) return 'P1';
+  if (p2MatchScore > p1MatchScore) return 'P2';
+  return 'DRAW';
 }

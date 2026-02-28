@@ -1,45 +1,45 @@
 import { describe, it, expect } from 'vitest';
-import { isMatchOver, getMatchWinner, getWinsNeeded } from '../systems/match.js';
+import { isMatchOver, getMatchWinner, getTotalRounds } from '../systems/match.js';
 import { ROUND_VALUES } from '../config.js';
 
-describe('getWinsNeeded', () => {
-  it('returns 2 for Best of 3', () => {
-    expect(getWinsNeeded(0, ROUND_VALUES)).toBe(2);
+describe('getTotalRounds', () => {
+  it('returns 3 for 3 Rounds', () => {
+    expect(getTotalRounds(0, ROUND_VALUES)).toBe(3);
   });
 
-  it('returns 3 for Best of 5', () => {
-    expect(getWinsNeeded(1, ROUND_VALUES)).toBe(3);
+  it('returns 5 for 5 Rounds', () => {
+    expect(getTotalRounds(1, ROUND_VALUES)).toBe(5);
   });
 
-  it('returns 4 for Best of 7', () => {
-    expect(getWinsNeeded(2, ROUND_VALUES)).toBe(4);
+  it('returns 7 for 7 Rounds', () => {
+    expect(getTotalRounds(2, ROUND_VALUES)).toBe(7);
   });
 });
 
 describe('isMatchOver', () => {
-  it('returns true when P1 reaches needed wins', () => {
-    expect(isMatchOver(3, 1, 3)).toBe(true);
+  it('returns true when current round equals total rounds', () => {
+    expect(isMatchOver(5, 5)).toBe(true);
   });
 
-  it('returns true when P2 reaches needed wins', () => {
-    expect(isMatchOver(1, 3, 3)).toBe(true);
+  it('returns true when current round exceeds total rounds', () => {
+    expect(isMatchOver(6, 5)).toBe(true);
   });
 
-  it('returns false when neither has enough wins', () => {
-    expect(isMatchOver(2, 2, 3)).toBe(false);
+  it('returns false when rounds remain', () => {
+    expect(isMatchOver(3, 5)).toBe(false);
   });
 });
 
 describe('getMatchWinner', () => {
-  it('returns P1 when P1 has enough wins', () => {
-    expect(getMatchWinner(3, 1, 3)).toBe('P1');
+  it('returns P1 when P1 has higher match score', () => {
+    expect(getMatchWinner(350, 200)).toBe('P1');
   });
 
-  it('returns P2 when P2 has enough wins', () => {
-    expect(getMatchWinner(1, 3, 3)).toBe('P2');
+  it('returns P2 when P2 has higher match score', () => {
+    expect(getMatchWinner(150, 400)).toBe('P2');
   });
 
-  it('returns null when match is ongoing', () => {
-    expect(getMatchWinner(2, 2, 3)).toBeNull();
+  it('returns DRAW when scores are equal', () => {
+    expect(getMatchWinner(250, 250)).toBe('DRAW');
   });
 });
